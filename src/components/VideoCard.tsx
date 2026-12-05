@@ -62,11 +62,6 @@ export function VideoCard({ video, priority = "lazy" }: VideoCardProps) {
           <Text fontSize="sm" color="fg.muted">
             {formatDate(video.publishedAt)}
           </Text>
-          {video.description !== "" && (
-            <Text fontSize="sm" color="fg.muted" lineClamp={2}>
-              {video.description}
-            </Text>
-          )}
           {shownTags.length > 0 && (
             <Flex wrap="wrap" gap="6px" pt="2px" mt="auto">
               {shownTags.map((tag) => (

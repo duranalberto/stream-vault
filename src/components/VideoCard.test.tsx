@@ -97,11 +97,11 @@ afterEach(() => {
 });
 
 describe("VideoCard", () => {
-  it("renders the title, date, description and a m:ss duration badge", () => {
+  it("renders the title, date and a m:ss duration badge, without the description", () => {
     renderCard();
     expect(screen.getByRole("heading", { name: /tower control/i })).toBeInTheDocument();
-    expect(screen.getByText(/gameplay of splatoon 3/i)).toBeInTheDocument();
     expect(screen.getByText(/^26 Sept? 2026$/)).toBeInTheDocument();
+    expect(screen.queryByText(/gameplay of splatoon 3/i)).not.toBeInTheDocument();
     expect(screen.getByText("5:57")).toBeInTheDocument();
   });
 
@@ -133,11 +133,10 @@ describe("VideoCard", () => {
   });
 
   it("shows a placeholder and no image when thumbnails are missing", () => {
-    const { container } = renderCard({ ...video, thumbnails: undefined, description: "" });
+    const { container } = renderCard({ ...video, thumbnails: undefined });
     expect(screen.getByTestId("thumbnail-placeholder")).toBeInTheDocument();
     expect(screen.getByText(/preview coming soon/i)).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
-    expect(screen.queryByText(/gameplay of splatoon/i)).not.toBeInTheDocument();
     expect(screen.getByText("5:57")).toBeInTheDocument();
   });
 
@@ -175,30 +174,39 @@ describe("VideoCard", () => {
     expect(activeFrame(container)).toBe("0");
   });
 
-  it("scrubs to the frame under the pointer once it moves sideways", async () => {
+  it("only scrubs on the indicator strip at the bottom of the image", async () => {
     vi.useFakeTimers();
     const user = userEvent.setup({ delay: null });
     const { container } = renderCard();
     const link = screen.getByRole("link");
-    link.getBoundingClientRect = () =>
-      ({ left: 0, top: 0, width: 500, height: 400, right: 500, bottom: 400 }) as DOMRect;
+    const strip = screen.getByTestId("scrub-strip");
+    // 520 px wide strip with 10 px insets: a 500 px bar, 100 px per segment.
+    strip.getBoundingClientRect = () =>
+      ({ left: 0, top: 300, width: 520, height: 36, right: 520, bottom: 336 }) as DOMRect;
 
     await user.hover(link);
     await advance(0);
-    fireEvent.pointerMove(link, { clientX: 10, pointerType: "mouse" });
-    fireEvent.pointerMove(link, { clientX: 450, pointerType: "mouse" });
+
+    // Moving over the image above the strip does not pick frames.
+    fireEvent.pointerMove(link, { clientX: 480, pointerType: "mouse" });
+    expect(activeFrame(container)).toBe("0");
+
+    fireEvent.pointerMove(strip, { clientX: 470, pointerType: "mouse" });
     expect(activeFrame(container)).toBe("4");
     // The last frame is the end of the video: labelled "End", not "5:57" twice.
     expect(screen.getByText("End")).toBeInTheDocument();
-    fireEvent.pointerMove(link, { clientX: 250, pointerType: "mouse" });
+    fireEvent.pointerMove(strip, { clientX: 260, pointerType: "mouse" });
     expect(activeFrame(container)).toBe("2");
     expect(screen.getByText("2:58 · Editor pick")).toBeInTheDocument();
 
-    // Autoplay is paused while scrubbing and resumes after the pointer rests.
-    await advance(900);
+    // Autoplay stays paused while the pointer is on the strip…
+    await advance(3000);
     expect(activeFrame(container)).toBe("2");
-    await advance(100); // 1 s since the last move: autoplay resumes
-    expect(activeFrame(container)).toBe("2");
+
+    // …and resumes from the picked frame once the pointer moves back up.
+    // (React derives leave events from pointerout + relatedTarget.)
+    const image = frameImages(container)[0];
+    fireEvent.pointerOut(strip, { pointerType: "mouse", relatedTarget: image });
     await advance(900);
     expect(activeFrame(container)).toBe("3");
   });

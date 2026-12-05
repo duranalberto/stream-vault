@@ -5,6 +5,7 @@ import {
   HStack,
   Heading,
   Link,
+  Stack,
   Text,
 } from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router-dom";
@@ -20,11 +21,14 @@ export function Header() {
       borderBottomWidth="1px"
       borderColor="border"
       py={3}
+      // Mostly opaque so the tagline stays legible over the thumbnails that
+      // scroll underneath; the blur softens whatever still shows through.
+      // (The token is `--chakra-colors-bg`; the old `--chakra-color-bg` did
+      // not exist, which left the header fully transparent.)
+      bg="bg/90"
       style={{
-        backgroundColor:
-          "color-mix(in srgb, var(--chakra-color-bg) 80%, transparent)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
+        backdropFilter: "blur(12px) saturate(180%)",
+        WebkitBackdropFilter: "blur(12px) saturate(180%)",
       }}
     >
       <Container maxW="container.xl">
@@ -71,10 +75,10 @@ export function Footer() {
       fontSize="sm"
     >
       <Container maxW="container.xl">
-        <HStack
+        <Stack
           justify="space-between"
           align="center"
-          gap={4}
+          gap={{ base: 2, md: 4 }}
           direction={{ base: "column", md: "row" }}
           textAlign={{ base: "center", md: "left" }}
         >
@@ -95,7 +99,7 @@ export function Footer() {
           <Text color="fg.muted">
             StreamVault · React · Vite · Chakra UI · Video.js (HLS)
           </Text>
-        </HStack>
+        </Stack>
       </Container>
     </Box>
   );

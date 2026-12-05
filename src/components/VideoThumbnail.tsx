@@ -148,15 +148,30 @@ export function VideoThumbnail({ video, preview, priority = "lazy" }: VideoThumb
           {frameLabel(current.timeMs, video.durationMs) +
             (current.source === "override" ? " · Editor pick" : "")}
         </Badge>
-        <Flex position="absolute" left="10px" right="10px" bottom="7px" gap="4px">
+        {/* Scrub strip: the only area that picks frames by pointer position.
+            It covers the indicator bar and the timestamp labels; the bar
+            thickens while the pointer is on it. */}
+        <Flex
+          data-testid="scrub-strip"
+          position="absolute"
+          insetX={0}
+          bottom={0}
+          h={`${PREVIEW_TIMING.scrubZonePx}px`}
+          px={`${PREVIEW_TIMING.scrubInsetPx}px`}
+          pb="7px"
+          align="flex-end"
+          gap="4px"
+          {...preview.scrubHandlers}
+        >
           {frames.map((frame, i) => (
             <Box
               key={frame.url}
               flex="1"
-              h="3px"
+              h={scrubbing ? "5px" : "3px"}
               borderRadius="full"
               bg={i === index ? "white" : "whiteAlpha.500"}
-              transition="background 150ms ease"
+              boxShadow="0 0 2px rgba(0, 0, 0, 0.5)"
+              transition="background 150ms ease, height 120ms ease"
             />
           ))}
         </Flex>

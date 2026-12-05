@@ -17,9 +17,10 @@ import { frameIndexAtRatio, preloadImage } from "../lib/thumbnails";
  * - dwellMs: how long each frame stays up during autoplay (all 5 frames show
  *   in about 4.5 s, about as long as people rest on a card).
  * - fadeMs / scrubFadeMs: crossfade for autoplay, and a snappier one while the
- *   pointer picks frames.
- * - resumeAfterIdleMs: autoplay resumes after the pointer rests this long.
- * - scrubThresholdPx: horizontal movement that switches autoplay to scrubbing.
+ *   pointer picks frames on the indicator bar.
+ * - scrubZonePx / scrubInsetPx: height of the strip at the bottom of the image
+ *   (indicator bar plus timestamp labels) that scrubs, and the bar's side
+ *   inset, so each segment maps to the frame drawn under it.
  * - zoomScale / zoomMs: slow, subtle zoom while previewing.
  */
 export const PREVIEW_TIMING = {
@@ -27,8 +28,8 @@ export const PREVIEW_TIMING = {
   dwellMs: 900,
   fadeMs: 250,
   scrubFadeMs: 90,
-  resumeAfterIdleMs: 1000,
-  scrubThresholdPx: 12,
+  scrubZonePx: 36,
+  scrubInsetPx: 10,
   zoomScale: 1.04,
   zoomMs: 4000,
 } as const;
@@ -54,7 +55,7 @@ export interface CardPreview {
   index: number;
   /** The card is hovered (mouse/pen) or keyboard-focused. */
   active: boolean;
-  /** The pointer is picking frames by position. */
+  /** The pointer is on the indicator bar, picking frames by position. */
   scrubbing: boolean;
   /** Frames 1..n may be mounted (true after the first activation). */
   primed: boolean;
@@ -65,17 +66,22 @@ export interface CardPreview {
   handlers: {
     onPointerEnter: (e: PointerEvent<HTMLElement>) => void;
     onPointerLeave: (e: PointerEvent<HTMLElement>) => void;
-    onPointerMove: (e: PointerEvent<HTMLElement>) => void;
     onFocus: (e: FocusEvent<HTMLElement>) => void;
     onBlur: (e: FocusEvent<HTMLElement>) => void;
+  };
+  /** For the scrub strip (indicator bar) at the bottom of the image. */
+  scrubHandlers: {
+    onPointerMove: (e: PointerEvent<HTMLElement>) => void;
+    onPointerLeave: (e: PointerEvent<HTMLElement>) => void;
   };
 }
 
 /**
  * Hover/focus preview for a video card: autoplay through the frames after a
- * short hover intent, and let horizontal pointer movement scrub through them
- * (autoplay resumes once the pointer rests). Touch pointers are ignored, so
- * touch screens just show the poster.
+ * short hover intent. Only the strip at the bottom of the image (the
+ * indicator bar) scrubs: there, the segment under the pointer is shown and
+ * autoplay pauses; moving back up resumes autoplay. Touch pointers are
+ * ignored, so touch screens just show the poster.
  */
 export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): CardPreview {
   const count = frames?.length ?? 0;
@@ -89,13 +95,11 @@ export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): C
   const focused = useRef(false);
   const ready = useRef(new Set<number>([0]));
   const failed = useRef(new Set<number>());
-  const startX = useRef<number | null>(null);
   const scrubbingRef = useRef(false);
   const reducedRef = useRef(false);
   const timers = useRef<{
     intent?: ReturnType<typeof setTimeout>;
     cycle?: ReturnType<typeof setInterval>;
-    idle?: ReturnType<typeof setTimeout>;
   }>({});
 
   const usable = useCallback(
@@ -107,7 +111,6 @@ export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): C
     const t = timers.current;
     clearTimeout(t.intent);
     clearInterval(t.cycle);
-    clearTimeout(t.idle);
     timers.current = {};
   }, []);
 
@@ -139,7 +142,6 @@ export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): C
     setReducedMotion(reduced);
     setActive(true);
     setPrimed(true);
-    startX.current = null;
 
     frames?.forEach((frame, i) => {
       if (i === 0 || ready.current.has(i)) return;
@@ -183,39 +185,38 @@ export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): C
     [stop],
   );
 
-  const onPointerMove = useCallback(
+  // Pointer over the indicator strip: show the segment under it and hold it
+  // there (autoplay paused) for as long as the pointer stays on the strip.
+  const onScrubMove = useCallback(
     (e: PointerEvent<HTMLElement>) => {
       if (e.pointerType === "touch" || !hovered.current || count < 2) return;
 
       if (!scrubbingRef.current) {
-        if (startX.current === null) {
-          startX.current = e.clientX;
-          return;
-        }
-        if (Math.abs(e.clientX - startX.current) < PREVIEW_TIMING.scrubThresholdPx) {
-          return;
-        }
         scrubbingRef.current = true;
         setScrubbing(true);
+        stopTimers();
       }
 
       const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0;
+      const inset = PREVIEW_TIMING.scrubInsetPx;
+      const span = rect.width - inset * 2;
+      const ratio = span > 0 ? (e.clientX - rect.left - inset) / span : 0;
       const target = frameIndexAtRatio(count, ratio);
       if (usable(target)) setIndex(target);
-
-      // Pause autoplay while the pointer moves; resume once it rests.
-      stopTimers();
-      if (!reducedRef.current) {
-        timers.current.idle = setTimeout(() => {
-          scrubbingRef.current = false;
-          setScrubbing(false);
-          startX.current = null;
-          startCycle();
-        }, PREVIEW_TIMING.resumeAfterIdleMs);
-      }
     },
-    [count, startCycle, stopTimers, usable],
+    [count, stopTimers, usable],
+  );
+
+  // Back above the strip (still on the card): resume autoplay from the frame
+  // that was picked. Leaving the card entirely is handled by stop().
+  const onScrubLeave = useCallback(
+    (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType === "touch" || !scrubbingRef.current) return;
+      scrubbingRef.current = false;
+      setScrubbing(false);
+      if (hovered.current && !reducedRef.current) startCycle();
+    },
+    [startCycle],
   );
 
   const markFailed = useCallback((i: number) => {
@@ -237,11 +238,14 @@ export function useCardPreview(frames: readonly ThumbnailFrame[] | undefined): C
       onPointerLeave: (e) => {
         if (e.pointerType !== "touch") release("hover");
       },
-      onPointerMove,
       onFocus: (e) => {
         if (isKeyboardFocus(e.currentTarget)) engage("focus");
       },
       onBlur: () => release("focus"),
+    },
+    scrubHandlers: {
+      onPointerMove: onScrubMove,
+      onPointerLeave: onScrubLeave,
     },
   };
 }

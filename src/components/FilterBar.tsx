@@ -2,7 +2,7 @@ import {
   Button,
   ButtonGroup,
   Flex,
-  HStack,
+  Stack,
   Text,
 } from "@chakra-ui/react";
 import { GAMES, type VideoMode, type VideoFilters } from "../lib/filter";
@@ -40,11 +40,16 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
       justify="space-between"
       wrap="wrap"
     >
-      <HStack gap={3} align="center" wrap="wrap">
+      <Stack
+        direction={{ base: "column", sm: "row" }}
+        gap={{ base: 2, sm: 3 }}
+        align={{ base: "flex-start", sm: "center" }}
+        minW={0}
+      >
         <Text fontSize="sm" color="fg.muted" fontWeight="semibold" whiteSpace="nowrap">
           Game
         </Text>
-        <ButtonGroup variant="outline" gap={1}>
+        <ButtonGroup variant="outline" gap={1} flexWrap="wrap" rowGap={1} minW={0}>
           {gameOptions.map((opt) => (
             <Button
               key={opt.value || "all"}
@@ -59,13 +64,18 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
             </Button>
           ))}
         </ButtonGroup>
-      </HStack>
+      </Stack>
 
-      <HStack gap={3} align="center" wrap="wrap">
+      <Stack
+        direction={{ base: "column", sm: "row" }}
+        gap={{ base: 2, sm: 3 }}
+        align={{ base: "flex-start", sm: "center" }}
+        minW={0}
+      >
         <Text fontSize="sm" color="fg.muted" fontWeight="semibold" whiteSpace="nowrap">
           Mode
         </Text>
-        <ButtonGroup variant="outline" gap={1}>
+        <ButtonGroup variant="outline" gap={1} flexWrap="wrap" rowGap={1} minW={0}>
           {MODE_OPTIONS.map((opt) => (
             <Button
               key={opt.value}
@@ -80,7 +90,7 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
             </Button>
           ))}
         </ButtonGroup>
-      </HStack>
+      </Stack>
     </Flex>
   );
 }

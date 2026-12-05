@@ -30,7 +30,7 @@ Fix: validate per video and **drop a bad video instead of throwing for the whole
 | `pointerenter` / `focus` | Start preloading + decoding frames 1–4 (`new Image()` + `img.decode()`), about 250 KB total, cached forever (`immutable`). |
 | +250 ms hover intent | Crossfade to frame 2 (index 1). Sweeping the mouse across the grid never triggers swaps or flicker. |
 | every 900 ms | Advance index 1 → 2 → 3 → 4 → 0 → 1…, 250 ms opacity crossfade (`ease-out`). A frame that hasn't decoded yet is skipped, so a black or blank image never shows. |
-| pointer moves ≥ 12 px horizontally | Switch to scrub: `index = min(4, floor(ratio * 5))` over the card width, 90 ms fade. Autoplay pauses and resumes after 1 s without movement. |
+| pointer on the indicator strip (bottom 36 px of the image) | Scrub: the segment under the pointer is shown (`index = min(4, floor(ratio * 5))` over the bar), 90 ms fade, bar thickens. Autoplay pauses while the pointer stays on the strip and resumes when it moves back up. Moving over the rest of the image never scrubs. |
 | `pointerleave` / `blur` | Clear timers, fade back to the poster (250 ms). |
 | Subtle zoom | Image layer `scale(1.04)` over 4 s while hovered, back in 300 ms. |
 | `prefers-reduced-motion: reduce` | No autoplay, no zoom, no fades. Scrub still works because the user drives it. |
@@ -50,8 +50,6 @@ Only one card previews at a time (hover is exclusive; focus and hover share the 
 ├──────────────────────────────┤
 │ Title, 2 lines max, 16/600   │  min-height 2 lines so rows align
 │ 26 Sep 2026                  │  13px muted
-│ Description, 2 lines (hidden │  hidden when ""
-│ when empty)                  │
 │ [Splatoon 3] [Turf War] [+1] │  up to 3 tags + overflow count, gameplay hidden
 └──────────────────────────────┘
 ```
@@ -73,7 +71,7 @@ Only one card previews at a time (hover is exclusive; focus and hover share the 
 2. **Parser** (`src/api/catalog.ts`): the fixes in §0, plus a lenient `parseThumbnails(raw)` that returns `undefined` when anything is unusable (never throws): `width`/`height` positive numbers, `frames` an array of `{ timeMs: finite number, url: non-empty https string, source }`, keeping only valid frames sorted by `timeMs`, and at least 1. `generation`/`format` copied as-is; never used to build URLs.
 3. **Format helpers** (`src/lib/format.ts`): add `formatTime(ms)` from the doc; make `formatDuration` accept `null` (return `""`) and hide the badge/line when null.
 4. **Thumbnail helpers** (`src/lib/thumbnails.ts`): `posterFrame`, `frameAtRatio` (from the doc), `preloadFrames(urls): Promise<Set<string>>` with a module-level `Map<url, Promise>` so each frame is fetched and decoded once per session.
-5. **Hook** (`src/hooks/useCardPreview.ts`): owns `activeIndex`, `isActive`, `isScrubbing`, `ready` (decoded URLs), and the timers; returns event handlers (`onPointerEnter/Leave/Move`, `onFocus/Blur`). Reads `prefers-reduced-motion` and `(hover: hover)` via `matchMedia` and turns autoplay and the effects off accordingly. Timing constants exported from one place (`PREVIEW_TIMING = { intentMs: 250, dwellMs: 900, fadeMs: 250, scrubFadeMs: 90, resumeAfterIdleMs: 1000, scrubThresholdPx: 12 }`). Cleans up on unmount.
+5. **Hook** (`src/hooks/useCardPreview.ts`): owns `activeIndex`, `isActive`, `isScrubbing`, `ready` (decoded URLs), and the timers; returns card handlers (`onPointerEnter/Leave`, `onFocus/Blur`) and scrub-strip handlers (`onPointerMove/Leave`). Reads `prefers-reduced-motion` and `(hover: hover)` via `matchMedia` and turns autoplay and the effects off accordingly. Timing constants exported from one place (`PREVIEW_TIMING = { intentMs: 250, dwellMs: 900, fadeMs: 250, scrubFadeMs: 90, scrubZonePx: 36, scrubInsetPx: 10 }`). Cleans up on unmount.
 6. **`VideoThumbnail` component** (`src/components/VideoThumbnail.tsx`): poster `<img>` always mounted; frames 1–4 mounted only after the first activation (so no network until hover), stacked `position:absolute` with opacity transitions; scrim, chip, duration badge, segment bar; `onError` on the poster switches to the placeholder, and on a preview frame drops it from the cycle.
 7. **`VideoCard` redesign** (`src/components/VideoCard.tsx`): media-first layout above; pass `index` from `HomePage` for eager/lazy loading.
 8. **`HomePage`**: skeleton grid while loading; pass `index` to cards.
