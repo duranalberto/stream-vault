@@ -52,11 +52,11 @@ describe("HomePage", () => {
     renderHome();
     expect(
       await screen.findAllByRole("heading", { level: 3 }),
-    ).toHaveLength(6);
+    ).toHaveLength(7);
     expect(
       screen.getByText(/mario kart world - online - knockout tour/i),
     ).toBeInTheDocument();
-    expect(screen.getByText("6 videos available")).toBeInTheDocument();
+    expect(screen.getByText("7 videos available")).toBeInTheDocument();
   });
 
   it("shows the local catalog", async () => {
@@ -67,8 +67,8 @@ describe("HomePage", () => {
     renderHome();
     expect(
       await screen.findAllByRole("heading", { level: 3 }),
-    ).toHaveLength(6);
-    expect(screen.getByText("6 videos available")).toBeInTheDocument();
+    ).toHaveLength(7);
+    expect(screen.getByText("7 videos available")).toBeInTheDocument();
   });
 
   it("navigates to the watch page when a card is clicked", async () => {
@@ -120,8 +120,8 @@ describe("HomePage", () => {
     });
     renderHome();
     await screen.findAllByRole("heading", { level: 3 });
-    // default shows all 6 gameplay videos
-    expect(screen.getByText("6 videos available")).toBeInTheDocument();
+    // default shows all 7 gameplay videos
+    expect(screen.getByText("7 videos available")).toBeInTheDocument();
     // selecting a game narrows the result set
     await userEvent.click(screen.getByRole("button", { name: "Mario Kart World" }));
     expect(
@@ -144,7 +144,7 @@ describe("HomePage", () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /clear filters/i }));
     expect(
-      await screen.findByText("6 videos available"),
+      await screen.findByText("7 videos available"),
     ).toBeInTheDocument();
   });
 });

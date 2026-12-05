@@ -92,12 +92,14 @@ export function VideoPage() {
                       Published: {formatDate(video.publishedAt)}
                     </Text>
                   </Flex>
-                  <Flex align="center" gap={2}>
-                    <FaClock size={14} aria-hidden="true" focusable="false" />
-                    <Text as="span">
-                      Duration: {formatDuration(video.durationMs)}
-                    </Text>
-                  </Flex>
+                  {video.durationMs !== null && (
+                    <Flex align="center" gap={2}>
+                      <FaClock size={14} aria-hidden="true" focusable="false" />
+                      <Text as="span">
+                        Duration: {formatDuration(video.durationMs)}
+                      </Text>
+                    </Flex>
+                  )}
                 </Flex>
               </Stack>
               <Text color="fg.muted">{video.description}</Text>

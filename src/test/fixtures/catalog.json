@@ -1,7 +1,51 @@
 {
-  "version": 9,
-  "updatedAt": "2026-09-26T20:09:22.190890Z",
+  "version": 17,
+  "updatedAt": "2026-12-05T19:21:31.524489Z",
   "videos": [
+    {
+      "id": "2026-07-12-16-26-49",
+      "title": "Recording 2026-07-12 16-26-49 (title pending)",
+      "description": "",
+      "publishedAt": "2026-12-05",
+      "tags": [
+        "gameplay"
+      ],
+      "durationMs": 236900,
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/master.m3u8",
+      "thumbnails": {
+        "generation": "5d7c062083a5",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/thumbnails/5d7c062083a5/0.jpg"
+          },
+          {
+            "timeMs": 4000,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/thumbnails/5d7c062083a5/1.jpg"
+          },
+          {
+            "timeMs": 8000,
+            "source": "override",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/thumbnails/5d7c062083a5/2.jpg"
+          },
+          {
+            "timeMs": 122450,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/thumbnails/5d7c062083a5/3.jpg"
+          },
+          {
+            "timeMs": 236900,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-26-49/thumbnails/5d7c062083a5/4.jpg"
+          }
+        ]
+      }
+    },
     {
       "id": "2026-07-31-16-51-33",
       "title": "Splatoon 3 - Tower Control - Sturgeon Shipyard - 2 July 2026",
@@ -14,7 +58,40 @@
         "Online"
       ],
       "durationMs": 357800,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/master.m3u8",
+      "thumbnails": {
+        "generation": "4b3ed2ebf747",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/thumbnails/4b3ed2ebf747/0.jpg"
+          },
+          {
+            "timeMs": 89450,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/thumbnails/4b3ed2ebf747/1.jpg"
+          },
+          {
+            "timeMs": 178900,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/thumbnails/4b3ed2ebf747/2.jpg"
+          },
+          {
+            "timeMs": 268350,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/thumbnails/4b3ed2ebf747/3.jpg"
+          },
+          {
+            "timeMs": 357800,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-31-16-51-33/thumbnails/4b3ed2ebf747/4.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "2026-07-12-16-22-18",
@@ -29,7 +106,40 @@
         "Online"
       ],
       "durationMs": 241316,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/master.m3u8",
+      "thumbnails": {
+        "generation": "23f9d5cbf15e",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/thumbnails/23f9d5cbf15e/0.jpg"
+          },
+          {
+            "timeMs": 60329,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/thumbnails/23f9d5cbf15e/1.jpg"
+          },
+          {
+            "timeMs": 120658,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/thumbnails/23f9d5cbf15e/2.jpg"
+          },
+          {
+            "timeMs": 180987,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/thumbnails/23f9d5cbf15e/3.jpg"
+          },
+          {
+            "timeMs": 241316,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-12-16-22-18/thumbnails/23f9d5cbf15e/4.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "2026-07-04-14-00-58",
@@ -43,7 +153,40 @@
         "Knockout Tour"
       ],
       "durationMs": 553883,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/master.m3u8",
+      "thumbnails": {
+        "generation": "c853747ef2c9",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/thumbnails/c853747ef2c9/0.jpg"
+          },
+          {
+            "timeMs": 138471,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/thumbnails/c853747ef2c9/1.jpg"
+          },
+          {
+            "timeMs": 276942,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/thumbnails/c853747ef2c9/2.jpg"
+          },
+          {
+            "timeMs": 415412,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/thumbnails/c853747ef2c9/3.jpg"
+          },
+          {
+            "timeMs": 553883,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-04-14-00-58/thumbnails/c853747ef2c9/4.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "2026-07-02-11-47-26",
@@ -55,7 +198,40 @@
         "Mario Tennis Fever"
       ],
       "durationMs": 405750,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/master.m3u8",
+      "thumbnails": {
+        "generation": "1782bed88e04",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/thumbnails/1782bed88e04/0.jpg"
+          },
+          {
+            "timeMs": 101438,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/thumbnails/1782bed88e04/1.jpg"
+          },
+          {
+            "timeMs": 202875,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/thumbnails/1782bed88e04/2.jpg"
+          },
+          {
+            "timeMs": 304312,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/thumbnails/1782bed88e04/3.jpg"
+          },
+          {
+            "timeMs": 405750,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-47-26/thumbnails/1782bed88e04/4.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "2026-07-02-11-42-32",
@@ -68,7 +244,40 @@
         "Online"
       ],
       "durationMs": 178133,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/master.m3u8",
+      "thumbnails": {
+        "generation": "fbcd403e1e53",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/thumbnails/fbcd403e1e53/0.jpg"
+          },
+          {
+            "timeMs": 44533,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/thumbnails/fbcd403e1e53/1.jpg"
+          },
+          {
+            "timeMs": 89066,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/thumbnails/fbcd403e1e53/2.jpg"
+          },
+          {
+            "timeMs": 133600,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/thumbnails/fbcd403e1e53/3.jpg"
+          },
+          {
+            "timeMs": 178133,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-11-42-32/thumbnails/fbcd403e1e53/4.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "2026-07-02-v1",
@@ -82,7 +291,40 @@
         "Online"
       ],
       "durationMs": 241000,
-      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/master.m3u8"
+      "playbackUrl": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/master.m3u8",
+      "thumbnails": {
+        "generation": "0105b91b88d3",
+        "format": "jpg",
+        "width": 640,
+        "height": 360,
+        "frames": [
+          {
+            "timeMs": 0,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/thumbnails/0105b91b88d3/0.jpg"
+          },
+          {
+            "timeMs": 60250,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/thumbnails/0105b91b88d3/1.jpg"
+          },
+          {
+            "timeMs": 120500,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/thumbnails/0105b91b88d3/2.jpg"
+          },
+          {
+            "timeMs": 180750,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/thumbnails/0105b91b88d3/3.jpg"
+          },
+          {
+            "timeMs": 241000,
+            "source": "default",
+            "url": "https://d2mcml34hdlt3o.cloudfront.net/videos/2026-07-02-v1/thumbnails/0105b91b88d3/4.jpg"
+          }
+        ]
+      }
     }
   ]
 }

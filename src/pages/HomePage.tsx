@@ -5,12 +5,12 @@ import {
   Button,
   HStack,
   SimpleGrid,
-  Spinner,
   Stack,
   Text,
+  VisuallyHidden,
 } from "@chakra-ui/react";
 import { useMemo, useState } from "react";
-import { VideoCard } from "../components/VideoCard";
+import { VideoCard, VideoCardSkeleton } from "../components/VideoCard";
 import { FilterBar } from "../components/FilterBar";
 import { Hero } from "../components/Hero";
 import { Layout } from "../components/Layout";
@@ -39,9 +39,13 @@ function Home({
 }) {
   if (loading) {
     return (
-      <Stack align="center" justify="center" py={16} minH="40vh">
-        <Spinner size="lg" color="teal.500" />
-        <Text color="fg.muted">Loading catalog…</Text>
+      <Stack gap={5} aria-busy="true">
+        <VisuallyHidden>Loading catalog…</VisuallyHidden>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={5}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <VideoCardSkeleton key={i} />
+          ))}
+        </SimpleGrid>
       </Stack>
     );
   }
@@ -98,8 +102,12 @@ function Home({
         </Stack>
       ) : (
         <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={5}>
-          {filtered.map((v) => (
-            <VideoCard key={v.id} video={v} />
+          {filtered.map((v, i) => (
+            <VideoCard
+              key={v.id}
+              video={v}
+              priority={i === 0 ? "high" : i < 3 ? "eager" : "lazy"}
+            />
           ))}
         </SimpleGrid>
       )}
